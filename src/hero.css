@@ -269,9 +269,6 @@
   .meal-contact {
     display: block;
   }
-  .meal-contact > span:not(.meal-contact__check) {
-    display: none;
-  }
 }
 @media (max-width: 640px) {
   .camera-heading {
@@ -323,7 +320,7 @@
     font-size: 10px;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 1000px) and (min-width: 641px), (max-width: 360px) {
   .meal-contact > span:not(.meal-contact__check) {
     position: absolute;
     width: 1px;
