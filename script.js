@@ -369,7 +369,6 @@
   /* ---------- meal selection ---------- */
   const filters = [...document.querySelectorAll("[data-filter]")];
   const meals = [...document.querySelectorAll("[data-meal]")];
-  const initialMeals = meals.filter((meal) => !meal.hidden);
   filters.forEach((button) => {
     button.addEventListener("click", () => {
       const category = button.dataset.filter;
@@ -377,10 +376,7 @@
         filter.setAttribute("aria-pressed", String(filter === button)),
       );
       meals.forEach((meal) => {
-        meal.hidden =
-          category === "all"
-            ? !initialMeals.includes(meal)
-            : meal.dataset.meal !== category;
+        meal.hidden = category !== "all" && meal.dataset.meal !== category;
       });
       const count = meals.filter((meal) => !meal.hidden).length;
       document.querySelector("[data-feed-status]").textContent =
