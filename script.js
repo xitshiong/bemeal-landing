@@ -388,33 +388,6 @@
     });
   });
 
-  /* One focused hero interaction; the rest of the page stays still. */
-  const stage = document.querySelector("[data-hero-stage]");
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (
-    stage &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches
-  ) {
-    stage.addEventListener("pointermove", (event) => {
-      if (motionQuery.matches) return;
-      const bounds = stage.getBoundingClientRect();
-      stage.style.setProperty(
-        "--plate-x",
-        ((event.clientX - bounds.left) / bounds.width - 0.5) * 14 + "px",
-      );
-      stage.style.setProperty(
-        "--plate-y",
-        ((event.clientY - bounds.top) / bounds.height - 0.5) * 10 + "px",
-      );
-    });
-    const reset = () => {
-      stage.style.setProperty("--plate-x", "0px");
-      stage.style.setProperty("--plate-y", "0px");
-    };
-    stage.addEventListener("pointerleave", reset);
-    motionQuery.addEventListener("change", reset);
-  }
-
   /* Keep local previews honest; production still uses the existing Supabase RPC. */
   if (!getSupabaseConfig()) {
     document.querySelectorAll("[data-waitlist] .dock__note").forEach((note) => {

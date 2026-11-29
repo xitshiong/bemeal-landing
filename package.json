@@ -2,6 +2,15 @@
   "name": "bemeal-landing",
   "private": true,
   "scripts": {
-    "build": "node scripts/generate-supabase-config.js"
+    "build": "node scripts/generate-supabase-config.js && node scripts/build.mjs",
+    "dev": "npm run build && python3 -m http.server 8000 --directory dist"
+  },
+  "dependencies": {
+    "motion": "12.23.12",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

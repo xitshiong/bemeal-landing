@@ -7,14 +7,20 @@ get early users to drop their email for early access.
 
 ## Stack
 
-Plain HTML + CSS + vanilla JS. No runtime dependencies. DM Sans loads from
-Google Fonts. The deployment build only generates the Supabase configuration.
+HTML + CSS + vanilla JS for the page and waitlist, with a small React island for
+the hero. React Bits **Stack** and **BlurText** power its meal-photo sequence.
+esbuild bundles React, React DOM and Motion locally; no runtime CDN is used.
+DM Sans loads from Google Fonts. The build also generates the Supabase configuration.
 
 ```
 bemeal-landing/
 ├── index.html      # page structure
-├── styles.css      # design tokens + layered hero and responsive layouts
-├── script.js       # waitlist, meal filters, and focused hero interaction
+├── styles.css      # design tokens + responsive layouts
+├── script.js       # waitlist and meal filters
+├── src/hero.jsx    # breakfast → lunch → dinner camera preview
+├── src/hero.css    # camera preview styles
+├── src/components/ # attributed React Bits components and licence
+├── dist/           # generated deployable static site (gitignored)
 └── assets/
     ├── hero-plate.webp # transparent crop of the original feed-10 meal
     ├── uploads/      # your original photos (PNGs, kept as source)
@@ -24,25 +30,35 @@ bemeal-landing/
 
 ## Run it
 
-Just open `index.html` in a browser, or serve the folder:
+Install the pinned dependencies, build, and serve the generated site:
 
 ```bash
-python3 -m http.server 8000
+npm ci
+npm run dev
 # then visit http://localhost:8000
 ```
 
-A local server is recommended so the Google Fonts and relative image paths
-behave exactly like production.
+`npm run build` creates `dist/`, the Vercel output directory. To serve an existing
+build without rebuilding, use `python3 -m http.server 8000 --directory dist`.
+The static page and breakfast preview remain readable if the React island fails.
 
 ## Design notes
 
 - **Type:** DM Sans throughout, with monumental, tightly spaced hero lettering.
 - **Color tokens** live as CSS custom properties at the top of `styles.css`
   (`--bg`, `--amber`, `--muted`, etc.).
-- **Composition:** the meal's plate sits behind the BEMEAL lettering while the
-  food sits in front. A single translucent email dock anchors the hero.
-- **Motion:** one meal entrance and subtle pointer movement on fine-pointer
-  devices. Reduced motion disables both. Other sections stay still.
+- **Composition:** BEMEAL has its own unobstructed masthead. The copy and waitlist
+  sit beside a separate meal-photo preview, stacking on phones.
+- **Motion:** breakfast, lunch and dinner frame up, snap and enter a contact sheet.
+  Pause stops the sequence; the shutter captures a preview or advances to the next
+  meal. Offscreen/hidden pages pause. Reduced motion disables autoplay and flashes
+  while keeping the manual controls available. No camera permission is requested.
+- **React Bits:** Stack uses a restrained, untilted deck with an accessible external
+  advance signal; BlurText reveals the camera prompt. Source: [reactbits.dev](https://reactbits.dev/).
+  The upstream licence is retained in `src/components/REACT-BITS-LICENSE.md` and the build.
+- **Taste direction:** clear type/image separation, real owner-supplied photos,
+  equal content edges and one contained interaction. This is a targeted hero revision,
+  not a replacement of the rest of the site with the Taste starter kit.
 - **Feed:** meal-category buttons filter the sample photos; no automatic marquee.
 - **Waitlist:** both forms share the existing Supabase RPC and joined state.
   Confirmation traps keyboard focus and returns it to the form's share control.

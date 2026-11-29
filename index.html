@@ -24,11 +24,12 @@
     />
     <link
       rel="preload"
-      href="assets/hero-plate.webp"
+      href="assets/feed-09.jpg"
       as="image"
-      type="image/webp"
+      type="image/jpeg"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="hero.css" />
   </head>
   <body>
     <a class="skip-link" href="#feed">Skip to content</a>
@@ -72,99 +73,84 @@
               Breakfast. Lunch. Dinner.<br />And whatever happens in between.
             </p>
           </div>
-          <div class="hero__stage" data-hero-stage>
-            <div class="hero__meal hero__meal--back" aria-hidden="true">
-              <img
-                class="hero__plate"
-                src="assets/hero-plate.webp"
-                alt=""
-                width="675"
-                height="605"
-                fetchpriority="high"
-              />
-            </div>
-            <h1 class="hero__headline">BEMEAL</h1>
-            <div class="hero__meal hero__meal--front" aria-hidden="true">
-              <img
-                class="hero__plate hero__plate--front"
-                src="assets/hero-plate.webp"
-                alt=""
-                width="675"
-                height="605"
-              />
-            </div>
-            <div class="hero__notification">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M3 11h10l-1.5-2V6a3.5 3.5 0 0 0-7 0v3L3 11Zm3.5 2a1.5 1.5 0 0 0 3 0"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Time to BeMeal. <time datetime="19:18">19:18</time>
-            </div>
-            <p class="hero__caption">Actual dinner. Zero art direction.</p>
-          </div>
-          <div class="hero__bottom">
-            <p class="hero__tagline">Your lunch.<br />Not a photoshoot.</p>
-            <p class="hero__description">
-              Three daily pings. One unfiltered photo.<br />See what your
-              friends are really eating.<br />That's the whole app.
-            </p>
-          </div>
-          <div class="hero__dock waitlist" data-waitlist>
-            <form class="signup" novalidate>
-              <label class="signup__field">
-                <span class="signup__label">Email address</span>
-                <input
-                  type="email"
-                  class="signup__input"
-                  placeholder="Your email goes here"
-                  autocomplete="email"
-                  required
-                />
-              </label>
-              <button type="submit" class="signup__btn">
-                Join the waitlist <span aria-hidden="true">↗</span>
-              </button>
-            </form>
-            <div class="signup-success" hidden aria-live="polite">
-              <p class="signup-success__headline">
-                You're
-                <span class="signup-success__num" data-queue-num>#—</span> on
-                the list. Bring a friend.
+          <h1 class="hero__headline">BEMEAL</h1>
+          <div class="hero__story">
+            <div class="hero__copy">
+              <p class="hero__tagline">Your lunch.<br />Not a photoshoot.</p>
+              <p class="hero__description">
+                Three daily pings. One unfiltered photo. <br />See what your
+                friends are really eating. <br />That's the whole app.
               </p>
-              <div class="referral">
-                <div class="referral__row">
-                  <input
-                    type="text"
-                    class="referral__input"
-                    readonly
-                    data-referral-link
-                    aria-label="Your share link"
-                  />
-                  <button
-                    type="button"
-                    class="referral__copy"
-                    data-copy-referral
-                  >
-                    Copy link
-                  </button>
-                  <button
-                    type="button"
-                    class="referral__share"
-                    data-share-referral
-                    hidden
-                  >
-                    Share
-                  </button>
-                </div>
+            </div>
+            <div
+              class="hero__camera"
+              id="meal-story"
+              aria-label="A day on BeMeal: breakfast, lunch and dinner photo preview"
+            >
+              <div class="camera-fallback">
+                <img
+                  src="assets/feed-09.jpg"
+                  alt="Breakfast: eggs, salad and waffle toast"
+                  width="736"
+                  height="979"
+                  fetchpriority="high"
+                />
+                <p>Breakfast <time datetime="09:02">09:02</time></p>
               </div>
             </div>
-            <p class="dock__note">
-              Good company. Real food. Early access soon.
-            </p>
+            <div class="hero__dock waitlist" data-waitlist>
+              <form class="signup" novalidate>
+                <label class="signup__field">
+                  <span class="signup__label">Email address</span>
+                  <input
+                    type="email"
+                    class="signup__input"
+                    placeholder="Your email goes here"
+                    autocomplete="email"
+                    required
+                  />
+                </label>
+                <button type="submit" class="signup__btn">
+                  Join the waitlist <span aria-hidden="true">↗</span>
+                </button>
+              </form>
+              <div class="signup-success" hidden aria-live="polite">
+                <p class="signup-success__headline">
+                  You're
+                  <span class="signup-success__num" data-queue-num>#—</span> on
+                  the list. Bring a friend.
+                </p>
+                <div class="referral">
+                  <div class="referral__row">
+                    <input
+                      type="text"
+                      class="referral__input"
+                      readonly
+                      data-referral-link
+                      aria-label="Your share link"
+                    />
+                    <button
+                      type="button"
+                      class="referral__copy"
+                      data-copy-referral
+                    >
+                      Copy link
+                    </button>
+                    <button
+                      type="button"
+                      class="referral__share"
+                      data-share-referral
+                      hidden
+                    >
+                      Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p class="dock__note">
+                Good company. Real food. Early access soon.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -289,7 +275,7 @@
               <p class="post__caption">Yes, this counts.</p>
             </figcaption>
           </figure>
-        <figure class="post" data-meal="breakfast">
+          <figure class="post" data-meal="breakfast">
             <img
               class="post__image"
               src="assets/feed-11.jpg"
@@ -306,7 +292,7 @@
               <p class="post__caption">No rush today.</p>
             </figcaption>
           </figure>
-        <figure class="post" data-meal="lunch">
+          <figure class="post" data-meal="lunch">
             <img
               class="post__image"
               src="assets/feed-04.jpg"
@@ -325,7 +311,7 @@
           </figure>
         </div>
         <p class="signup__label" role="status" data-feed-status>
-        Showing 6 meals.
+          Showing 6 meals.
         </p>
         <noscript
           ><p class="dock__note">
@@ -516,5 +502,6 @@
     </div>
     <script src="supabase-config.js"></script>
     <script src="script.js"></script>
+    <script type="module" src="hero.js"></script>
   </body>
 </html>
