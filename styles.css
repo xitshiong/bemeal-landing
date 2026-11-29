@@ -354,7 +354,7 @@ input:focus-visible {
   font-size: 11px;
   margin-top: 5px;
 }
-.signup:has(.signup__error) + .dock__note {
+.signup:has(.signup__error) ~ .dock__note {
   visibility: hidden;
 }
 .is-error {
