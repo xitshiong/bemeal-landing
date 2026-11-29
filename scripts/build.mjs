@@ -14,7 +14,7 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   legalComments: "linked",
 });
-for (const file of ["index.html", "styles.css", "script.js"]) {
+for (const file of ["index.html", "styles.css", "script.js", "motion.js"]) {
   await copyFile(file, `dist/${file}`);
 }
 await cp("assets", "dist/assets", { recursive: true });

@@ -17,6 +17,7 @@ bemeal-landing/
 ├── index.html      # page structure
 ├── styles.css      # design tokens + responsive layouts
 ├── script.js       # waitlist and meal filters
+├── motion.js       # progressive text, photo, button and ritual motion
 ├── src/hero.jsx    # breakfast → lunch → dinner camera preview
 ├── src/hero.css    # camera preview styles
 ├── src/components/ # attributed React Bits components and licence
@@ -62,6 +63,17 @@ variables are absent. Deployment builds always use environment variables or demo
   equal content edges and one contained interaction. This is a targeted hero revision,
   not a replacement of the rest of the site with the Taste starter kit.
 - **Feed:** meal-category buttons filter the sample photos; no automatic marquee.
+- **Annnimate-inspired upgrade:** original implementations based on the public
+  [Text Reveal](https://annnimate.com/animations/text-reveal),
+  [Magnetic Button](https://annnimate.com/animations/magnetic-button),
+  [Text Underline](https://annnimate.com/animations/text-underline), and
+  [Process Rail](https://annnimate.com/animations/process-rail) previews.
+  Masked type entrances, subtle mouse-only button pull, sliding link underlines,
+  a vertical ritual rail, and photo/filter movement use native CSS/WAAPI and
+  IntersectionObserver. No locked Annnimate source or extra dependency is included.
+  The separate script leaves the static page and existing React Bits island intact.
+  Content is visible by default; live reduced-motion changes finish animations,
+  reveal all ritual steps, and keep filtering and keyboard use immediate.
 - **Waitlist:** both forms share the existing Supabase RPC and joined state.
   Confirmation traps keyboard focus and returns it to the form's share control.
 - **Images** are real, unfiltered meal photos you provided. Originals live in

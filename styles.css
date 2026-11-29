@@ -114,6 +114,24 @@ input:focus-visible {
 .footer a:hover {
   color: var(--text);
 }
+.nav__links a {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+.nav__links a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 .nav__cta {
   font-size: 12px;
   border-bottom: 1px solid #6c685e;
@@ -283,6 +301,16 @@ input:focus-visible {
 }
 .signup__btn:hover {
   background: var(--amber);
+}
+.magnetic-button {
+  transition: background 0.2s, transform 0.35s var(--ease);
+}
+.signup__btn > span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.signup__btn:is(:hover, :focus-visible) > span {
+  transform: translate(2px, -2px);
 }
 .signup__btn:disabled {
   cursor: wait;
@@ -499,6 +527,55 @@ input:focus-visible {
   line-height: 1.7;
   margin: 0;
   max-width: 300px;
+}
+.has-motion-rail .step {
+  position: relative;
+}
+.has-motion-rail .step::before,
+.has-motion-rail .step::after {
+  content: "";
+  position: absolute;
+  top: 41px;
+  bottom: -41px;
+  left: 14px;
+  width: 1px;
+  background: var(--line);
+}
+.has-motion-rail .step:first-child::before,
+.has-motion-rail .step:first-child::after {
+  top: 15px;
+}
+.has-motion-rail .step:last-child::before,
+.has-motion-rail .step:last-child::after {
+  display: none;
+}
+.has-motion-rail .step::after {
+  background: var(--amber);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.8s var(--ease);
+}
+.has-motion-rail .step:has(+ .is-reached)::after {
+  transform: scaleY(1);
+}
+.has-motion-rail .step__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--bg);
+  transition: color 0.4s, background 0.4s, border-color 0.4s;
+}
+.has-motion-rail .is-reached .step__num {
+  color: var(--bg);
+  border-color: var(--amber);
+  background: var(--amber);
 }
 .cta {
   padding-block: 100px 110px;
@@ -814,6 +891,16 @@ input:focus-visible {
   .filter {
     padding-inline: 8px;
   }
+}
+.text-reveal__mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding: 0.12em 0.09em;
+  margin: -0.12em -0.09em;
+}
+.text-reveal__piece {
+  display: inline-block;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
