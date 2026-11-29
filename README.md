@@ -7,15 +7,16 @@ get early users to drop their email for early access.
 
 ## Stack
 
-Plain HTML + CSS + vanilla JS. No build step, no dependencies. Fonts load from
-Google Fonts (`Instrument Serif`, `DM Sans`, `DM Mono`).
+Plain HTML + CSS + vanilla JS. No runtime dependencies. DM Sans loads from
+Google Fonts. The deployment build only generates the Supabase configuration.
 
 ```
 bemeal-landing/
 ├── index.html      # page structure
-├── styles.css      # design tokens + editorial/brutalist layout
-├── script.js       # motion: word reveal, scroll fades, checklist ticks, marquee
+├── styles.css      # design tokens + layered hero and responsive layouts
+├── script.js       # waitlist, meal filters, and focused hero interaction
 └── assets/
+    ├── hero-plate.webp # transparent crop of the original feed-10 meal
     ├── uploads/      # your original photos (PNGs, kept as source)
     ├── hero-meal.jpg # optimized hero
     └── feed-01.jpg … feed-11.jpg
@@ -35,15 +36,16 @@ behave exactly like production.
 
 ## Design notes
 
-- **Type:** `Instrument Serif` italic for display, `DM Sans` for body, `DM Mono` for
-  timestamps / micro-labels.
+- **Type:** DM Sans throughout, with monumental, tightly spaced hero lettering.
 - **Color tokens** live as CSS custom properties at the top of `styles.css`
-  (`--bg`, `--amber`, `--late`, etc.).
-- **Motion** is progressive and respects `prefers-reduced-motion`:
-  - Hero headline reveals word-by-word (40ms stagger).
-  - Hero meal photo floats in from the right and settles at `-1.5deg`.
-  - How-it-works steps and the anti-features list fade/tick in on scroll.
-  - The feed strip auto-scrolls left and pauses on hover.
+  (`--bg`, `--amber`, `--muted`, etc.).
+- **Composition:** the meal's plate sits behind the BEMEAL lettering while the
+  food sits in front. A single translucent email dock anchors the hero.
+- **Motion:** one meal entrance and subtle pointer movement on fine-pointer
+  devices. Reduced motion disables both. Other sections stay still.
+- **Feed:** meal-category buttons filter the sample photos; no automatic marquee.
+- **Waitlist:** both forms share the existing Supabase RPC and joined state.
+  Confirmation traps keyboard focus and returns it to the form's share control.
 - **Images** are real, unfiltered meal photos you provided. Originals live in
   `assets/uploads/`; optimized JPEGs power the page. Swap either set to update.
 
@@ -91,6 +93,7 @@ Vercel runs `npm run build`, which writes `supabase-config.js` from those env va
 
 Do **not** add the secret key to Vercel for this site.
 
-Without `supabase-config.js`, the form falls back to browser-only demo mode
-(localStorage, no server save).
-
+Without valid configuration, the form falls back to browser-only demo mode
+(localStorage, no server save). The page and confirmation explicitly label this
+mode. Production registrations, queue positions and referral links still use the
+existing `join_waitlist` RPC.

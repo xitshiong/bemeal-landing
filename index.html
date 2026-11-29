@@ -1,304 +1,522 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeMeal — what did you actually eat today?</title>
-  <meta name="description" content="Three times a day, BeMeal pings you. You take a photo. That's it. No filters, no captions, no algorithm. The anti-foodstagram." />
-
-  <meta property="og:title" content="BeMeal — the anti-foodstagram" />
-  <meta property="og:description" content="No filters. No aesthetic. Just — what did you actually eat today?" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#1c1916" />
-  <meta name="color-scheme" content="dark" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="nav">
-    <div class="shell nav__inner">
-      <span class="wordmark">BeMeal</span>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="shell hero__grid">
-        <div class="hero__copy">
-          <p class="kicker mono">The anti-foodstagram</p>
-
-          <h1 class="hero__headline" data-reveal>
-            <span class="line"><span class="word">Your</span> <span class="word">friends</span> <span class="word">want</span> <span class="word">to</span> <span class="word">know</span></span>
-            <span class="line"><span class="word">what</span> <span class="word">you're</span> <span class="word">eating.</span></span>
-          </h1>
-
-          <div class="waitlist" data-waitlist>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeMeal — your lunch, not a photoshoot.</title>
+    <meta
+      name="description"
+      content="Three times a day, BeMeal pings you. Take a photo. See what your friends are eating. No filters, no performance. Join the waitlist."
+    />
+    <meta property="og:title" content="BeMeal — the anti-foodstagram" />
+    <meta
+      property="og:description"
+      content="Your lunch. Not a photoshoot. A little more real life, three times a day."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#13120f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700;750;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      href="assets/hero-plate.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#feed">Skip to content</a>
+    <header class="nav">
+      <div class="shell nav__inner">
+        <a class="wordmark" href="#top" aria-label="BeMeal home">
+          <svg
+            class="brand-icon"
+            viewBox="0 0 20 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 1v7m3-7v7M.5 1v5.5A4.5 4.5 0 0 0 5 11v12M18 1c-4 3-5 8-5 12h5m0-12v22"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          BeMeal
+        </a>
+        <nav class="nav__links" aria-label="Main navigation">
+          <a href="#feed">On the table</a>
+          <a href="#ritual">The ritual</a>
+        </nav>
+        <a href="#waitlist" class="nav__cta"
+          >Get early access <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero" aria-label="BeMeal. Your lunch, not a photoshoot.">
+        <div class="shell hero__inner">
+          <div class="hero__top">
+            <p>
+              <strong>The anti-foodstagram.</strong><br />A little more real
+              life.
+            </p>
+            <p class="hero__top-right">
+              Breakfast. Lunch. Dinner.<br />And whatever happens in between.
+            </p>
+          </div>
+          <div class="hero__stage" data-hero-stage>
+            <div class="hero__meal hero__meal--back" aria-hidden="true">
+              <img
+                class="hero__plate"
+                src="assets/hero-plate.webp"
+                alt=""
+                width="675"
+                height="605"
+                fetchpriority="high"
+              />
+            </div>
+            <h1 class="hero__headline">BEMEAL</h1>
+            <div class="hero__meal hero__meal--front" aria-hidden="true">
+              <img
+                class="hero__plate hero__plate--front"
+                src="assets/hero-plate.webp"
+                alt=""
+                width="675"
+                height="605"
+              />
+            </div>
+            <div class="hero__notification">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3 11h10l-1.5-2V6a3.5 3.5 0 0 0-7 0v3L3 11Zm3.5 2a1.5 1.5 0 0 0 3 0"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Time to BeMeal. <time datetime="19:18">19:18</time>
+            </div>
+            <p class="hero__caption">Actual dinner. Zero art direction.</p>
+          </div>
+          <div class="hero__bottom">
+            <p class="hero__tagline">Your lunch.<br />Not a photoshoot.</p>
+            <p class="hero__description">
+              Three daily pings. One unfiltered photo.<br />See what your
+              friends are really eating.<br />That's the whole app.
+            </p>
+          </div>
+          <div class="hero__dock waitlist" data-waitlist>
             <form class="signup" novalidate>
               <label class="signup__field">
-                <span class="signup__label mono">Email</span>
-                <input type="email" class="signup__input" placeholder="you@email.com" autocomplete="email" required />
+                <span class="signup__label">Email address</span>
+                <input
+                  type="email"
+                  name="email"
+                  class="signup__input"
+                  placeholder="Your email goes here"
+                  autocomplete="email"
+                  required
+                />
               </label>
-              <button type="submit" class="signup__btn">Join the waitlist</button>
+              <button type="submit" class="signup__btn">
+                Join the waitlist <span aria-hidden="true">↗</span>
+              </button>
             </form>
-
             <div class="signup-success" hidden aria-live="polite">
               <p class="signup-success__headline">
-                You're <span class="signup-success__num" data-queue-num>#—</span>.
-                Invite friends to move up.
+                You're
+                <span class="signup-success__num" data-queue-num>#—</span> on
+                the list. Bring a friend.
               </p>
-
               <div class="referral">
                 <div class="referral__row">
-                  <input type="text" class="referral__input mono" readonly data-referral-link aria-label="Your share link" />
-                  <button type="button" class="referral__copy" data-copy-referral>Copy link</button>
-                  <button type="button" class="referral__share" data-share-referral hidden>Share</button>
+                  <input
+                    type="text"
+                    class="referral__input"
+                    readonly
+                    data-referral-link
+                    aria-label="Your share link"
+                  />
+                  <button
+                    type="button"
+                    class="referral__copy"
+                    data-copy-referral
+                  >
+                    Copy link
+                  </button>
+                  <button
+                    type="button"
+                    class="referral__share"
+                    data-share-referral
+                    hidden
+                  >
+                    Share
+                  </button>
                 </div>
               </div>
             </div>
-
-            <p class="signup__proof mono" data-count-wrap>
-              <span class="signup__live" aria-hidden="true"></span>
-              Join <span data-count>247</span> others already on the list
+            <p class="dock__note">
+              Good company. Real food. Early access soon.
             </p>
-            <p class="signup__expect">We'll ping you when your spot opens. No spam, just the one email.</p>
           </div>
+        </div>
+      </section>
 
-          <p class="hero__sub">
-            Three times a day, BeMeal pings you. You take a photo. That's it.
-            No filters, no captions required, no algorithm. Just you and your lunch.
+      <section class="feed shell" id="feed" aria-labelledby="feed-title">
+        <div class="section-topline">
+          <p>On the table</p>
+          <p>No filters. No staging department.</p>
+        </div>
+        <div class="feed__head">
+          <h2 id="feed-title" class="section-title">
+            Nothing to prove.<br />Just something to eat.
+          </h2>
+          <p class="feed__intro">
+            The good, the reheated, the “it's all I had.” Every plate has a
+            place here.
           </p>
         </div>
-
-        <div class="hero__visual" data-float>
-          <div class="hero-stack">
-            <div class="hero-stack__photos">
-              <figure class="hero-stack__photo hero-stack__photo--left">
-                <div class="hero-stack__frame">
-                  <img src="assets/feed-09.jpg" alt="Eggs, salad and waffle toast" loading="eager" width="736" height="979" />
-                </div>
-              </figure>
-              <figure class="hero-stack__photo hero-stack__photo--main">
-                <div class="hero-stack__frame">
-                  <img src="assets/hero-meal.jpg" alt="Fries, fried chicken and pizza on a restaurant table" loading="eager" width="750" height="1000" />
-                </div>
-              </figure>
-              <figure class="hero-stack__photo hero-stack__photo--right">
-                <div class="hero-stack__frame">
-                  <img src="assets/feed-03.jpg" alt="Instant noodles at home" loading="eager" width="576" height="1024" />
-                </div>
-              </figure>
-            </div>
-            <p class="hero-stack__cap mono">unfiltered · breakfast, lunch & dinner</p>
+        <div class="feed__toolbar">
+          <div class="feed__filters" role="group" aria-label="Filter meals">
+            <button
+              class="filter"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All meals
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="breakfast"
+              aria-pressed="false"
+            >
+              Breakfast
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="lunch"
+              aria-pressed="false"
+            >
+              Lunch
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="dinner"
+              aria-pressed="false"
+            >
+              Dinner
+            </button>
           </div>
+          <span class="feed__sample">A taste of BeMeal</span>
         </div>
-      </div>
-    </section>
-
-    <section class="feed" aria-labelledby="feed-title">
-      <div class="shell feed__head">
-        <p id="feed-title" class="section-label mono">Live from the feed</p>
-        <p class="section-lede section-lede--narrow">Real plates. Real lighting. No staging department.</p>
-      </div>
-
-      <div class="feed__viewport">
-        <div class="feed__track">
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-10.jpg" alt="Steak, pasta and salad on a dark plate" loading="lazy" width="720" height="960" /></div>
-            <div class="post__meta">
-              <span class="post__user">@tom_eats</span>
-              <span class="post__slot">Dinner</span>
-              <span class="post__time mono">7:18 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-08.jpg" alt="Katsu curry with rice in a black bowl" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@noah.b</span>
-              <span class="post__slot">Dinner</span>
-              <span class="post__time mono">6:44 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-06.jpg" alt="Grilled sandwich and a matcha drink" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@sof.ia</span>
-              <span class="post__slot late">Lunch · late</span>
-              <span class="post__time mono">2:01 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-03.jpg" alt="Instant noodles with a drink at home" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@jamie.l</span>
-              <span class="post__slot">Dinner</span>
-              <span class="post__time mono">11:47 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-09.jpg" alt="Eggs, salad, waffle toast and cereal" loading="lazy" width="736" height="979" /></div>
-            <div class="post__meta">
-              <span class="post__user">@maya.k</span>
-              <span class="post__slot">Breakfast</span>
-              <span class="post__time mono">9:02 AM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-11.jpg" alt="Toast with egg and yogurt with berries" loading="lazy" width="736" height="981" /></div>
-            <div class="post__meta">
-              <span class="post__user">@emma.eats</span>
-              <span class="post__slot late">Breakfast · late</span>
-              <span class="post__time mono">10:18 AM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-02.jpg" alt="Teriyaki chicken over rice and eggs" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@leo.meals</span>
-              <span class="post__slot">Lunch</span>
-              <span class="post__time mono">12:55 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-04.jpg" alt="Grilled chicken with yellow rice" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@alex.h</span>
-              <span class="post__slot">Lunch</span>
-              <span class="post__time mono">1:09 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-05.jpg" alt="Chicken, rice and cucumber salad in a bowl" loading="lazy" width="576" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@zara.b</span>
-              <span class="post__slot">Lunch</span>
-              <span class="post__time mono">12:14 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-07.jpg" alt="Noodles and small plates at a restaurant" loading="lazy" width="587" height="1024" /></div>
-            <div class="post__meta">
-              <span class="post__user">@chris.v</span>
-              <span class="post__slot">Dinner</span>
-              <span class="post__time mono">8:05 PM</span>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post__img"><img src="assets/feed-01.jpg" alt="Fries, fried chicken and pizza at a restaurant" loading="lazy" width="750" height="1000" /></div>
-            <div class="post__meta">
-              <span class="post__user">@lucas.m</span>
-              <span class="post__slot">Lunch</span>
-              <span class="post__time mono">1:33 PM</span>
-            </div>
-          </article>
+        <div class="feed__grid" data-feed-grid>
+          <figure class="post" data-meal="breakfast">
+            <img
+              class="post__image"
+              src="assets/feed-09.jpg"
+              alt="Eggs, salad and waffle toast at breakfast"
+              width="736"
+              height="979"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>Breakfast at home</span
+                ><time class="post__time" datetime="09:02">09:02 AM</time>
+              </div>
+              <p class="post__caption">A slow start. A very good egg.</p>
+            </figcaption>
+          </figure>
+          <figure class="post" data-meal="lunch">
+            <img
+              class="post__image"
+              src="assets/feed-06.jpg"
+              alt="A toasted sandwich with a matcha drink"
+              width="576"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>The usual lunch</span
+                ><time class="post__time" datetime="14:01">02:01 PM</time>
+              </div>
+              <p class="post__caption">Same order. Still hits.</p>
+            </figcaption>
+          </figure>
+          <figure class="post" data-meal="dinner">
+            <img
+              class="post__image"
+              src="assets/feed-08.jpg"
+              alt="A bowl of homemade katsu curry and rice"
+              width="576"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>Dinner, finally</span
+                ><time class="post__time" datetime="18:44">06:44 PM</time>
+              </div>
+              <p class="post__caption">Didn't make it. Did finish it.</p>
+            </figcaption>
+          </figure>
+          <figure class="post" data-meal="dinner">
+            <img
+              class="post__image"
+              src="assets/feed-03.jpg"
+              alt="Instant noodles and a cold drink late at night"
+              width="576"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>One of those nights</span
+                ><time class="post__time" datetime="23:47">11:47 PM</time>
+              </div>
+              <p class="post__caption">Yes, this counts.</p>
+            </figcaption>
+          </figure>
+          <figure class="post" data-meal="breakfast" hidden>
+            <img
+              class="post__image"
+              src="assets/feed-11.jpg"
+              alt="Toast, yogurt and berries on a breakfast table"
+              width="736"
+              height="981"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>A late breakfast</span
+                ><time class="post__time" datetime="10:18">10:18 AM</time>
+              </div>
+              <p class="post__caption">No rush today.</p>
+            </figcaption>
+          </figure>
+          <figure class="post" data-meal="lunch" hidden>
+            <img
+              class="post__image"
+              src="assets/feed-04.jpg"
+              alt="Chicken and yellow rice on a white plate"
+              width="576"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption>
+              <div class="post__meta">
+                <span>Lunch break</span
+                ><time class="post__time" datetime="13:09">01:09 PM</time>
+              </div>
+              <p class="post__caption">Away from the desk, for once.</p>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+        <p class="signup__label" role="status" data-feed-status>
+          Showing 4 meals.
+        </p>
+        <noscript
+          ><p class="dock__note">
+            Meal filters and the waitlist need JavaScript. You can still take a
+            look around.
+          </p></noscript
+        >
+      </section>
 
-    <section class="how" aria-labelledby="how-title">
-      <div class="shell">
-        <div class="section-head">
-          <p id="how-title" class="section-label mono">How it works</p>
-          <p class="section-lede">Three pings. Three photos. That's the whole ritual.</p>
+      <section class="ritual shell" id="ritual" aria-labelledby="ritual-title">
+        <div class="section-topline">
+          <p>The daily ritual</p>
+          <p>Less curating. More connecting.</p>
         </div>
-
-        <ol class="steps">
-          <li class="step" data-step>
-            <span class="step__num mono">01</span>
-            <div class="step__body">
-              <h3 class="step__title">You get a ping.</h3>
-              <p class="step__desc"><span class="step__ping mono">Time to BeMeal.</span></p>
-            </div>
-          </li>
-          <li class="step" data-step>
-            <span class="step__num mono">02</span>
-            <div class="step__body">
-              <h3 class="step__title">You take the photo.</h3>
-              <p class="step__desc">No filters. No editing. Just your plate, right now.</p>
-            </div>
-          </li>
-          <li class="step" data-step>
-            <span class="step__num mono">03</span>
-            <div class="step__body">
-              <h3 class="step__title">Your friends see it.</h3>
-              <p class="step__desc">And you see theirs. That's the whole app.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="cta" id="waitlist">
-      <div class="shell cta__grid">
-        <div class="cta__copy">
-          <h2 class="cta__title">What did you have for lunch?</h2>
-          <p class="cta__body">Still scrolling? Your spot's getting taken.</p>
+        <div class="ritual__layout">
+          <div class="ritual__intro">
+            <h2 class="section-title" id="ritual-title">
+              Your friends.<br />Your food.<br />As it is.
+            </h2>
+            <p>
+              Not another place to build a following. Just a small window into
+              the everyday lives of people you actually know.
+            </p>
+            <span class="ritual__signature"
+              >Come hungry. Leave the performance.</span
+            >
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">01</span>
+              <div>
+                <h3 class="step__title">You get a ping.</h3>
+                <p class="step__desc">
+                  Breakfast, lunch, dinner. Three little reminders to share a
+                  moment of your day.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">02</span>
+              <div>
+                <h3 class="step__title">You take the photo.</h3>
+                <p class="step__desc">
+                  Whatever's on your plate. No filters, no editing, no waiting
+                  for the perfect light.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">03</span>
+              <div>
+                <h3 class="step__title">You see what they're having.</h3>
+                <p class="step__desc">
+                  Your friends' real meals. A reason to check in, not another
+                  feed to get lost in.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div class="cta__action">
-          <div class="waitlist" data-waitlist>
-            <form class="signup signup--stack" novalidate>
-              <label class="signup__field">
-                <span class="signup__label mono">Email</span>
-                <input type="email" class="signup__input" placeholder="you@email.com" autocomplete="email" required />
-              </label>
-              <button type="submit" class="signup__btn">Join the waitlist</button>
+      </section>
+
+      <section class="cta" id="waitlist" aria-labelledby="waitlist-title">
+        <div class="shell cta__grid">
+          <div>
+            <h2 class="cta__title" id="waitlist-title">
+              There's room<br />at the table.
+            </h2>
+            <p class="cta__body">Be first to know when BeMeal is ready.</p>
+          </div>
+          <div class="cta__action waitlist" data-waitlist>
+            <form class="signup" novalidate>
+              <label class="signup__field"
+                ><span class="signup__label">Email address</span
+                ><input
+                  type="email"
+                  name="email"
+                  class="signup__input"
+                  placeholder="Your email goes here"
+                  autocomplete="email"
+                  required
+              /></label>
+              <button type="submit" class="signup__btn">
+                Join the waitlist <span aria-hidden="true">↗</span>
+              </button>
             </form>
-
             <div class="signup-success" hidden aria-live="polite">
               <p class="signup-success__headline">
-                You're <span class="signup-success__num" data-queue-num>#—</span>.
-                Invite friends to move up.
+                You're
+                <span class="signup-success__num" data-queue-num>#—</span> on
+                the list. Bring a friend.
               </p>
-
               <div class="referral">
                 <div class="referral__row">
-                  <input type="text" class="referral__input mono" readonly data-referral-link aria-label="Your share link" />
-                  <button type="button" class="referral__copy" data-copy-referral>Copy link</button>
-                  <button type="button" class="referral__share" data-share-referral hidden>Share</button>
+                  <input
+                    type="text"
+                    class="referral__input"
+                    readonly
+                    data-referral-link
+                    aria-label="Your share link"
+                  /><button
+                    type="button"
+                    class="referral__copy"
+                    data-copy-referral
+                  >
+                    Copy link</button
+                  ><button
+                    type="button"
+                    class="referral__share"
+                    data-share-referral
+                    hidden
+                  >
+                    Share
+                  </button>
                 </div>
               </div>
             </div>
+            <p class="dock__note">
+              One email when your spot opens. No noise in between.
+            </p>
           </div>
         </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <a class="footer__mark" href="#top">BeMeal</a
+        ><span class="footer__copy">A little more real life.</span
+        ><span class="footer__made">Made with hunger.</span>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="footer">
-    <div class="shell footer__inner">
-      <span class="footer__mark">BeMeal</span>
-      <span class="footer__copy mono">© BeMeal 2025</span>
-      <span class="footer__made mono">made with hunger</span>
-    </div>
-  </footer>
-
-  <div class="waitlist-modal" data-waitlist-modal hidden aria-hidden="true">
-    <div class="waitlist-modal__backdrop" data-waitlist-modal-close tabindex="-1"></div>
-    <div class="waitlist-modal__panel" role="dialog" aria-modal="true" aria-labelledby="waitlist-modal-title">
-      <button type="button" class="waitlist-modal__close mono" data-waitlist-modal-close aria-label="Close">Close</button>
-      <p class="waitlist-modal__kicker mono">You're on the list</p>
-      <h2 id="waitlist-modal-title" class="waitlist-modal__title">
-        You're <span class="waitlist-modal__num" data-modal-queue-num>#—</span>
-      </h2>
-      <p class="waitlist-modal__lede">Invite friends to move up the queue.</p>
-      <div class="referral waitlist-modal__referral">
-        <div class="referral__row">
-          <input type="text" class="referral__input mono" readonly data-referral-link aria-label="Your share link" />
-          <button type="button" class="referral__copy" data-copy-referral>Copy link</button>
-          <button type="button" class="referral__share" data-share-referral hidden>Share</button>
+    <div class="waitlist-modal" data-waitlist-modal hidden aria-hidden="true">
+      <div class="waitlist-modal__backdrop" data-waitlist-modal-close></div>
+      <div
+        class="waitlist-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="waitlist-modal-title"
+        aria-describedby="waitlist-modal-description"
+      >
+        <button
+          type="button"
+          class="waitlist-modal__close"
+          data-waitlist-modal-close
+          aria-label="Close confirmation"
+        >
+          Close ✕
+        </button>
+        <p class="waitlist-modal__kicker">Saved you a seat.</p>
+        <h2 id="waitlist-modal-title" class="waitlist-modal__title">
+          You're <span data-modal-queue-num>#—</span>.
+        </h2>
+        <p class="waitlist-modal__lede" id="waitlist-modal-description">
+          Good food is better with friends.<br />Send them your link and bring
+          them along.
+        </p>
+        <div class="referral">
+          <div class="referral__row">
+            <input
+              type="text"
+              class="referral__input"
+              readonly
+              data-referral-link
+              aria-label="Your share link"
+            /><button type="button" class="referral__copy" data-copy-referral>
+              Copy link</button
+            ><button
+              type="button"
+              class="referral__share"
+              data-share-referral
+              hidden
+            >
+              Share
+            </button>
+          </div>
         </div>
+        <p class="waitlist-modal__fine">
+          We'll email you when your spot opens. No spam.
+        </p>
+        <button
+          type="button"
+          class="signup__btn waitlist-modal__done"
+          data-waitlist-modal-close
+        >
+          See you at the table
+        </button>
       </div>
-      <p class="waitlist-modal__fine mono">We'll email you when your spot opens. No spam.</p>
-      <button type="button" class="signup__btn waitlist-modal__done" data-waitlist-modal-close>Got it</button>
     </div>
-  </div>
-
-  <script src="supabase-config.js"></script>
-  <script src="script.js"></script>
-</body>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
