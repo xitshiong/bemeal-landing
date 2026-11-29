@@ -1,9 +1,9 @@
 # BeMeal — landing page
 
-The anti-foodstagram. A single-page, zero-build landing site whose only job is to
+The anti-foodstagram. A single-page landing site whose only job is to
 get early users to drop their email for early access.
 
-> *No filters. No aesthetic. No 47-step recipes. Just — what did you actually eat today?*
+> _No filters. No aesthetic. No 47-step recipes. Just — what did you actually eat today?_
 
 ## Stack
 
@@ -17,7 +17,7 @@ bemeal-landing/
 ├── index.html      # page structure
 ├── styles.css      # design tokens + responsive layouts
 ├── script.js       # waitlist and meal filters
-├── motion.js       # progressive text, photo, button and ritual motion
+├── motion.js       # restrained hero entrance, ritual rail and filter transitions
 ├── src/hero.jsx    # breakfast → lunch → dinner camera preview
 ├── src/hero.css    # camera preview styles
 ├── src/components/ # attributed React Bits components and licence
@@ -47,11 +47,14 @@ variables are absent. Deployment builds always use environment variables or demo
 
 ## Design notes
 
-- **Type:** DM Sans throughout, with monumental, tightly spaced hero lettering.
+- **Type:** DM Sans throughout, with size-specific tracking, readable body copy,
+  and a clear headline rather than an oversized wordmark dominating the page.
 - **Color tokens** live as CSS custom properties at the top of `styles.css`
   (`--bg`, `--amber`, `--muted`, etc.).
-- **Composition:** BEMEAL has its own unobstructed masthead. The copy and waitlist
-  sit beside a separate meal-photo preview, stacking on phones.
+- **Composition:** the unobstructed BEMEAL wordmark stays in the navigation.
+  A product-led hero pairs the offer and working waitlist with a phone-shaped
+  interactive preview. The daily ritual comes next, followed by a light-toned meal
+  gallery and a focused closing signup. Mobile has its own stacked composition.
 - **Motion:** breakfast, lunch and dinner frame up, snap and enter a contact sheet.
   Pause stops the sequence; the shutter captures a preview or advances to the next
   meal. Offscreen/hidden pages pause. Reduced motion disables autoplay and flashes
@@ -59,21 +62,39 @@ variables are absent. Deployment builds always use environment variables or demo
 - **React Bits:** Stack uses a restrained, untilted deck with an accessible external
   advance signal; BlurText reveals the camera prompt. Source: [reactbits.dev](https://reactbits.dev/).
   The upstream licence is retained in `src/components/REACT-BITS-LICENSE.md` and the build.
+- **Research and Apple design:** [Apple AirPods Pro](https://www.apple.com/airpods-pro/)
+  and [iPhone](https://www.apple.com/iphone/) informed the product-first hierarchy,
+  focused chapters and generous spacing. [Locket](https://locket.camera/) and
+  [Retro's ethos](https://retro.app/ethos) informed the emphasis on a small, personal
+  connection rather than a photography portfolio. The
+  Apple design skill informed direct
+  press feedback, critically damped entrance springs, contained depth and live
+  reduced-motion support. This is a BeMeal app illustration, not an Apple asset.
+- **Liquid Glass:** [Apple's Materials guidance](https://developer.apple.com/design/human-interface-guidelines/materials)
+  and [Meet Liquid Glass (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/219/)
+  informed the floating navigation, signup docks and in-photo camera controls.
+  The owner's [Liquid Glass skill](https://github.com/haider-nawaz/liquid-glass-skill)
+  targets native SwiftUI; its material, grouping and accessibility guidance is
+  translated here to CSS, not SwiftUI APIs. Navigation and signup use a heavier
+  regular-style tint; camera controls use a clearer material over photography,
+  with a continuous dark gradient keeping labels legible. Each control group uses
+  one backdrop surface, not nested glass on its child buttons. Content, meal cards
+  and typography stay matte. Backdrop blur, saturation and reflective edges are a
+  web approximation, not Apple's native refraction or glass morphing. Older
+  browsers get opaque surfaces; reduced transparency and increased contrast remove
+  the blur. Only opacity/transform feedback animates, not the blur. No new package
+  or SVG displacement filter is required.
 - **Taste direction:** clear type/image separation, real owner-supplied photos,
-  equal content edges and one contained interaction. This is a targeted hero revision,
-  not a replacement of the rest of the site with the Taste starter kit.
+  aligned content edges and one primary interaction. No fake testimonials or counts.
 - **Feed:** meal-category buttons filter the sample photos; no automatic marquee.
-- **Annnimate-inspired upgrade:** original implementations based on the public
-  [Text Reveal](https://annnimate.com/animations/text-reveal),
-  [Magnetic Button](https://annnimate.com/animations/magnetic-button),
-  [Text Underline](https://annnimate.com/animations/text-underline), and
-  [Process Rail](https://annnimate.com/animations/process-rail) previews.
-  Masked type entrances, subtle mouse-only button pull, sliding link underlines,
-  a vertical ritual rail, and photo/filter movement use native CSS/WAAPI and
-  IntersectionObserver. No locked Annnimate source or extra dependency is included.
-  The separate script leaves the static page and existing React Bits island intact.
-  Content is visible by default; live reduced-motion changes finish animations,
-  reveal all ritual steps, and keep filtering and keyboard use immediate.
+- **Annnimate-inspired motion:** original versions of the public
+  [Text Underline](https://annnimate.com/animations/text-underline) and
+  [Process Rail](https://annnimate.com/animations/process-rail) patterns remain.
+  Native CSS/WAAPI and IntersectionObserver handle the rail and filter transitions;
+  copy stays readable and buttons no longer move away from the pointer. No locked
+  Annnimate source or extra dependency is included. Content is visible by default;
+  live reduced-motion changes finish animations, reveal all ritual steps, and
+  keep filtering and keyboard use immediate.
 - **Waitlist:** both forms share the existing Supabase RPC and joined state.
   Confirmation traps keyboard focus and returns it to the form's share control.
 - **Images** are real, unfiltered meal photos you provided. Originals live in
@@ -112,10 +133,10 @@ Each row has `email`, `queue_position`, `ref_code`, `referred_by`, and `created_
 
 `supabase-config.js` is gitignored, so add these in **Vercel → your project → Settings → Environment Variables**:
 
-| Name | Value |
-|------|-------|
-| `SUPABASE_URL` | `https://YOUR_PROJECT.supabase.co` (no `/rest/v1/`) |
-| `SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` |
+| Name                       | Value                                               |
+| -------------------------- | --------------------------------------------------- |
+| `SUPABASE_URL`             | `https://YOUR_PROJECT.supabase.co` (no `/rest/v1/`) |
+| `SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…`                                  |
 
 Apply to **Production** (and Preview if you want). Redeploy after saving.
 

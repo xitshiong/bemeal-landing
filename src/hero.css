@@ -1,51 +1,113 @@
-/* React Bits Stack + BlurText, composed as a single BeMeal camera preview. */
+/* React Bits Stack + BlurText inside the BeMeal product preview. */
 .meal-story {
+  position: relative;
+  isolation: isolate;
   width: 100%;
+  min-height: 610px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.day-moment {
+  position: absolute;
+  z-index: -1;
+  width: 157px;
+  margin: 0;
+  padding: 7px;
+  background: #24291e;
+  border: 1px solid #404638;
+  border-radius: 16px;
+  box-shadow: 0 18px 38px #0003;
+  pointer-events: none;
+}
+.day-moment img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.day-moment figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 4px 7px;
+  color: var(--text);
+  font-size: 11px;
+}
+.day-moment time {
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.day-moment--morning {
+  left: -1%;
+  top: 74px;
+}
+.day-moment--evening {
+  right: -1%;
+  top: 260px;
+}
+.camera-phone {
+  position: relative;
+  width: 286px;
+  padding: 13px 12px 15px;
+  border: 1px solid #5c6252;
+  border-radius: 44px;
+  background: #090c08;
+  box-shadow:
+    inset 0 0 0 5px #2d3325,
+    0 30px 60px #0006;
+}
+.camera-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 23px;
+  padding-inline: 12px;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+}
+.camera-island {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 18px;
+  border-radius: 20px;
+  background: #000;
+}
+.camera-status svg {
+  width: 25px;
+  height: 12px;
 }
 .camera-heading {
-  height: 34px;
+  height: 58px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: start;
-  font-size: 10px;
+  gap: 12px;
+  padding: 0 8px;
+}
+.camera-heading strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.camera-heading > span {
   color: var(--muted);
-}
-.camera-heading__label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 8px;
-}
-.camera-heading__label > span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-.camera-pause {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  min-height: 32px;
-  padding: 0 0 0 14px;
-  font-size: 10px;
-}
-.camera-pause:hover {
-  color: var(--text);
-}
-.camera-pause:disabled {
-  cursor: default;
+  font-size: 9px;
 }
 .camera-view {
   position: relative;
-  aspect-ratio: 1.7;
-  margin-top: 8px;
+  height: 400px;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 22px;
+  background: var(--surface);
 }
 .camera-view .stack {
   color: var(--amber);
@@ -56,64 +118,65 @@
   inset: 3px;
   z-index: 10;
   border: 2px solid var(--amber);
-  border-radius: 9px;
+  border-radius: 18px;
   pointer-events: none;
 }
 .camera-view .stack:focus-visible .stack-card-face {
   outline: none;
 }
 .meal-photo {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
   background: var(--surface);
 }
 .meal-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 53%;
+  object-position: 50% 52%;
 }
 .meal-photo__meta {
   position: absolute;
   inset: auto 0 0;
-  padding: 42px 20px 16px;
+  padding: 44px 15px 115px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   color: #fff;
-  background: linear-gradient(transparent, #000b);
+  background: linear-gradient(transparent, #000b 24%, #0008);
   pointer-events: none;
 }
 .meal-photo__meta > span {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
 }
 .meal-photo__meta time {
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 .camera-viewfinder {
-  pointer-events: none;
   position: absolute;
-  inset: 24% 34%;
+  inset: 28% 28% 46%;
   z-index: 5;
-  color: #fffc;
-  opacity: 0.8;
+  pointer-events: none;
+  color: #fff;
+  opacity: 0.7;
   transition:
-    color 0.3s,
-    scale 0.4s;
+    color 0.2s,
+    transform 0.35s var(--ease);
 }
 .camera-viewfinder.is-captured {
   color: var(--amber);
-  scale: 0.88;
+  transform: scale(0.9);
 }
 .camera-viewfinder i {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 1px solid;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid;
 }
 .camera-viewfinder i:nth-child(1) {
   top: 0;
@@ -142,87 +205,60 @@
 .camera-notification {
   position: absolute;
   z-index: 5;
-  top: 16px;
-  left: 18px;
+  top: 12px;
+  left: 12px;
   pointer-events: none;
 }
 .camera-notification p {
   display: flex;
   margin: 0;
-  font-size: 11px;
-  font-weight: 500;
   padding: 7px 10px;
   border: 1px solid #ffffff25;
-  border-radius: 5px;
-  background: #13120fd9;
+  border-radius: 20px;
+  background: #11130fec;
   color: var(--text);
+  font-size: 10px;
+  font-weight: 500;
 }
 .camera-flash {
   position: absolute;
   z-index: 6;
   inset: 0;
-  border-radius: 12px;
   background: #fff;
   opacity: 0;
   pointer-events: none;
-  animation: camera-snap 0.36s ease-out both;
+  animation: camera-snap 0.3s ease-out both;
 }
 .camera-controls {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: center;
-  padding-top: 16px;
-  min-height: 74px;
-}
-.meal-contact-sheet {
-  display: flex;
-  gap: 14px;
-}
-.meal-contact {
-  position: relative;
-  display: grid;
-  grid-template-columns: 27px auto;
-  align-items: center;
-  column-gap: 7px;
-  opacity: 0.45;
-  transition: opacity 0.3s;
-}
-.meal-contact.is-taken {
-  opacity: 1;
-}
-.meal-contact img {
-  width: 27px;
-  height: 34px;
-  object-fit: cover;
-  border-radius: 3px;
-}
-.meal-contact > span:not(.meal-contact__check) {
-  font-size: 9px;
-  color: var(--muted);
-}
-.meal-contact__check {
   position: absolute;
-  bottom: -2px;
-  left: 18px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--amber);
-  font-size: 9px;
-  text-align: center;
+  inset: auto 10px 10px;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 78px;
+  padding: 9px 12px;
+  border-radius: 40px;
+}
+.camera-meal-count {
+  font-size: 11px;
+  color: #d1d6ca;
+  font-variant-numeric: tabular-nums;
+}
+.camera-meal-count b {
+  color: var(--text);
+  font-weight: 500;
 }
 .camera-shutter {
-  border: 1px solid var(--muted);
+  width: 56px;
+  height: 56px;
+  padding: 5px;
+  border: 1px solid #aaa;
   border-radius: 50%;
   background: transparent;
-  padding: 4px;
-  width: 48px;
-  height: 48px;
-  flex: none;
   transition:
-    transform 0.2s,
+    transform 0.2s var(--ease),
     border-color 0.2s;
 }
 .camera-shutter > span {
@@ -235,102 +271,272 @@
 }
 .camera-shutter:hover {
   border-color: var(--amber);
-  transform: translateY(-2px);
 }
 .camera-shutter:hover > span {
   background: var(--amber);
 }
 .camera-shutter:active {
+  transform: scale(0.92);
+  transition-duration: 80ms;
+}
+.camera-pause {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+.camera-pause svg {
+  width: 16px;
+  height: 16px;
+}
+.camera-pause:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.camera-pause:active {
   transform: scale(0.94);
 }
-.sr-only {
+.camera-pause:disabled {
+  cursor: default;
+}
+.camera-home {
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin-inline: auto;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: #c2c6b9;
+}
+.meal-contact-sheet {
+  display: flex;
+  justify-content: center;
+  width: 340px;
+  max-width: 100%;
+  gap: 16px;
+  margin-top: 26px;
+}
+.meal-contact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  opacity: 0.45;
+  transition: opacity 0.25s;
+}
+.meal-contact.is-taken,
+.meal-contact.is-current {
+  opacity: 1;
+}
+.meal-contact img {
+  width: 27px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.meal-contact > span:not(.sr-only) {
+  font-size: 11px;
+  color: var(--text);
+}
+.meal-contact time {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.meal-contact__check {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  bottom: -3px;
+  left: 18px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--amber);
+}
+.camera-demo-label {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 @keyframes camera-snap {
   0% {
     opacity: 0;
   }
-  18% {
-    opacity: 0.8;
+  20% {
+    opacity: 0.38;
   }
   100% {
     opacity: 0;
   }
 }
-@media (max-width: 1000px) and (min-width: 641px) {
-  .meal-contact-sheet {
-    gap: 10px;
+@media (max-width: 1100px) and (min-width: 901px) {
+  .day-moment {
+    width: 128px;
   }
-  .meal-contact {
-    display: block;
+  .day-moment--morning {
+    left: -5%;
+    top: 90px;
   }
-}
-@media (max-width: 640px) {
-  .camera-heading {
-    height: 28px;
+  .day-moment--evening {
+    right: -4%;
+    top: 285px;
   }
-  .camera-view {
-    aspect-ratio: 1.75;
+  .day-moment figcaption {
+    font-size: 9px;
   }
-  .camera-controls {
-    min-height: 64px;
-    padding-top: 12px;
-  }
-  .meal-contact-sheet {
-    gap: 12px;
-  }
-  .meal-contact {
-    grid-template-columns: 22px auto;
-    gap: 5px;
-  }
-  .meal-contact img {
-    width: 22px;
-    height: 30px;
-  }
-  .meal-contact > span:not(.meal-contact__check) {
+  .day-moment time {
     font-size: 8px;
   }
-  .meal-contact__check {
-    left: 15px;
+  .camera-phone {
+    width: 270px;
   }
-  .camera-pause {
-    min-height: 44px;
-    position: relative;
-    top: -6px;
+}
+@media (max-width: 900px) {
+  .meal-story {
+    min-height: 620px;
+  }
+  .day-moment--morning {
+    left: 0;
+  }
+  .day-moment--evening {
+    right: 0;
+  }
+}
+@media (max-width: 600px) {
+  .meal-story {
+    min-height: 525px;
+    padding-top: 2px;
+  }
+  .camera-phone {
+    width: 246px;
+    padding: 12px 10px 13px;
+    border-radius: 38px;
+  }
+  .camera-island {
+    top: 14px;
+    width: 64px;
+    height: 17px;
+  }
+  .camera-status {
+    padding-inline: 10px;
+    height: 21px;
+    font-size: 9px;
+  }
+  .camera-heading {
+    height: 48px;
+    padding-inline: 6px;
+  }
+  .camera-heading strong {
+    font-size: 22px;
+  }
+  .camera-heading > span {
+    font-size: 8px;
+  }
+  .camera-view {
+    height: 338px;
+    border-radius: 19px;
+  }
+  .camera-controls {
+    inset: auto 8px 8px;
+    min-height: 72px;
+    padding: 7px 10px;
+    grid-template-columns: 1fr 52px 1fr;
+    gap: 4px;
+  }
+  .camera-shutter {
+    width: 52px;
+    height: 52px;
+    padding: 5px;
+  }
+  .camera-demo-label {
+    margin-top: 15px;
+  }
+  .day-moment {
+    width: 112px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .day-moment img {
+    border-radius: 7px;
+  }
+  .day-moment figcaption {
+    padding: 10px 2px 5px;
+    font-size: 8px;
+    gap: 4px;
+  }
+  .day-moment time {
+    font-size: 7px;
+  }
+  .day-moment--morning {
+    left: 4%;
+    top: 64px;
+  }
+  .day-moment--evening {
+    right: 4%;
+    top: 246px;
+  }
+  .meal-contact-sheet {
+    width: 300px;
+    gap: 15px;
+    margin-top: 22px;
+  }
+  .meal-contact {
+    gap: 6px;
+  }
+  .meal-contact img {
+    width: 23px;
+    height: 30px;
+  }
+  .meal-contact > span:not(.sr-only) {
+    font-size: 11px;
+  }
+  .meal-contact__check {
+    left: 16px;
   }
   .camera-notification {
-    top: 12px;
-    left: 12px;
+    top: 10px;
+    left: 10px;
   }
   .camera-notification p {
     font-size: 9px;
   }
   .meal-photo__meta {
-    padding: 35px 14px 12px;
+    padding-bottom: 103px;
+    padding-inline: 12px;
   }
   .meal-photo__meta > span {
-    font-size: 15px;
-  }
-  .meal-photo__meta time {
-    font-size: 10px;
+    font-size: 16px;
   }
 }
-@media (max-width: 1000px) and (min-width: 641px), (max-width: 360px) {
-  .meal-contact > span:not(.meal-contact__check) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
+@media (max-width: 350px) {
+  .day-moment {
+    width: 91px;
+  }
+  .day-moment--morning {
+    left: 4%;
+    top: 80px;
+  }
+  .day-moment--evening {
+    right: 4%;
+    top: 252px;
+  }
+  .day-moment figcaption {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
