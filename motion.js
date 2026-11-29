@@ -56,7 +56,15 @@
       });
       node.replaceWith(fragment);
     });
-    heading.setAttribute("aria-label", label);
+    if (heading.matches("h1, h2, h3, h4, h5, h6")) {
+      heading.setAttribute("aria-label", label);
+    } else {
+      // Paragraphs cannot take an accessible name; retain real readable text.
+      const accessibleText = document.createElement("span");
+      accessibleText.className = "sr-only";
+      accessibleText.textContent = label;
+      heading.prepend(accessibleText);
+    }
     pieces.forEach((piece, index) =>
       play(piece, [{ transform: "translateY(112%)" }, { transform: "translateY(0)" }], {
         duration: letters ? 1000 : 800,
