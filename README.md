@@ -41,6 +41,8 @@ npm run dev
 `npm run build` creates `dist/`, the Vercel output directory. To serve an existing
 build without rebuilding, use `python3 -m http.server 8000 --directory dist`.
 The static page and breakfast preview remain readable if the React island fails.
+`npm run dev` preserves a manually configured `supabase-config.js` when environment
+variables are absent. Deployment builds always use environment variables or demo mode.
 
 ## Design notes
 
@@ -67,7 +69,7 @@ The static page and breakfast preview remain readable if the React island fails.
 
 ## Waitlist (Supabase)
 
-Signups are stored in Supabase when `supabase-config.js` is present.
+Signups are stored in Supabase when `supabase-config.js` contains valid configuration.
 
 ### 1. Create the table
 
