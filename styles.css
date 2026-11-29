@@ -274,10 +274,11 @@ input {
 }
 .hero__headline {
   margin: 0;
-  font-size: clamp(60px, 7.3vw, 105px);
+  font-size: clamp(48px, 5.2vw, 74px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.02;
+  text-wrap: balance;
 }
 .hero__headline > span {
   color: var(--amber);
@@ -889,7 +890,7 @@ input {
     text-align: center;
   }
   .hero__headline {
-    font-size: clamp(60px, 10vw, 88px);
+    font-size: clamp(48px, 7.8vw, 68px);
   }
   .hero__description {
     max-width: 400px;
@@ -978,7 +979,7 @@ input {
     gap: 24px;
   }
   .hero__headline {
-    font-size: clamp(51px, 14vw, 72px);
+    font-size: clamp(36px, 10.7vw, 52px);
   }
   .hero__description {
     max-width: 315px;
