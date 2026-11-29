@@ -4,13 +4,14 @@ import { cp, mkdir, rm, copyFile } from "node:fs/promises";
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await build({
-  entryPoints: ["src/hero.jsx"],
+  entryPoints: ["src/hero.jsx", "src/spiral.jsx"],
   bundle: true,
   minify: true,
   format: "esm",
   jsx: "automatic",
   target: ["es2020"],
-  outfile: "dist/hero.js",
+  outdir: "dist",
+  splitting: true,
   define: { "process.env.NODE_ENV": '"production"' },
   legalComments: "linked",
 });

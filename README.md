@@ -8,8 +8,9 @@ get early users to drop their email for early access.
 ## Stack
 
 HTML + CSS + vanilla JS for the page and waitlist, with a small React island for
-the hero. React Bits **Stack** and **BlurText** power its meal-photo sequence.
-esbuild bundles React, React DOM and Motion locally; no runtime CDN is used.
+the hero and meal spiral. React Bits **Stack** and **BlurText** power the camera;
+**Micro Slats** adds the hero background and **Infinite Spiral** the ritual's meal helix.
+esbuild bundles React, React DOM, Motion and OGL locally; no runtime CDN is used.
 DM Sans loads from Google Fonts. The build also generates the Supabase configuration.
 
 ```
@@ -20,6 +21,7 @@ bemeal-landing/
 ├── motion.js       # restrained hero entrance, ritual rail and filter transitions
 ├── src/hero.jsx    # breakfast → lunch → dinner camera preview
 ├── src/hero.css    # camera preview styles
+├── src/spiral.jsx  # lazy-loaded meal spiral and static fallback
 ├── src/components/ # attributed React Bits components and licence
 ├── dist/           # generated deployable static site (gitignored)
 └── assets/
@@ -60,7 +62,20 @@ variables are absent. Deployment builds always use environment variables or demo
   meal. Offscreen/hidden pages pause. Reduced motion disables autoplay and flashes
   while keeping the manual controls available. No camera permission is requested.
 - **React Bits:** Stack uses a restrained, untilted deck with an accessible external
-  advance signal; BlurText reveals the camera prompt. Source: [reactbits.dev](https://reactbits.dev/).
+  advance signal; BlurText reveals the camera prompt.
+  [Micro Slats](https://reactbits.dev/backgrounds/micro-slats) sits behind the hero
+  in amber, with a contrast scrim protecting the copy; the camera's Pause/Play
+  also freezes/resumes the background. The requested shader is isolated to one
+  decorative surface, capped at 1.5 million pixels / 1.5 DPR, with fluid interaction
+  disabled. WebGL 2 failure or context loss leaves the CSS background visible.
+  [Infinite Spiral](https://reactbits.dev/components/infinite-spiral) uses the owner's
+  meal photos beside the ritual, with an explicit keyboard-accessible Pause/Play.
+  It uses auto mode, not scroll/drag capture; blur is disabled. Both additions load
+  in separate chunks only when visible and idle, stop their frame loops offscreen
+  and in hidden tabs, and fall back to static content with live reduced motion.
+  Optional-module failures are isolated from the working meal demo and waitlist.
+  The labelled/filterable gallery remains the accessible way to explore the photos.
+  Source: [reactbits.dev](https://reactbits.dev/).
   The upstream licence is retained in `src/components/REACT-BITS-LICENSE.md` and the build.
 - **Research and Apple design:** [Apple AirPods Pro](https://www.apple.com/airpods-pro/)
   and [iPhone](https://www.apple.com/iphone/) informed the product-first hierarchy,

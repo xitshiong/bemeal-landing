@@ -236,6 +236,28 @@ input {
   position: relative;
   isolation: isolate;
 }
+.hero__background {
+  position: absolute;
+  inset: -112px 0 0;
+  z-index: -1;
+  contain: strict;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 80% 45%, #28271a, var(--bg) 70%);
+}
+.hero__background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #11130ff0, #11130fb0 42%, #11130f18 80%),
+    linear-gradient(0deg, var(--bg), transparent 25%, transparent 80%, #11130fa0);
+}
+.micro-slats {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+}
 .hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -446,17 +468,101 @@ input {
   background: var(--surface);
 }
 .ritual__intro {
+  display: block;
+}
+.ritual__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.ritual__spiral {
+  position: relative;
+  min-width: 0;
+  height: 440px;
+}
+.spiral__scene,
+.spiral-fallback {
+  position: absolute;
+  inset: 0;
+}
+.spiral-fallback {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.spiral-fallback img {
+  width: min(28%, 140px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.spiral-fallback img:first-child {
+  transform: translateY(-24px) rotate(-8deg);
+}
+.spiral-fallback img:last-child {
+  transform: translateY(24px) rotate(8deg);
+}
+.spiral__pause {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  right: 0;
+  min-width: 72px;
+  min-height: 44px;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font: inherit;
+  font-size: 13px;
+}
+.infinite-spiral {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.infinite-spiral__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.infinite-spiral__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  border: 1px solid #f5f3eb30;
+  background: var(--surface);
+  box-shadow: 0 12px 28px #0003;
+  backface-visibility: hidden;
+}
+.infinite-spiral[data-animating="true"] .infinite-spiral__item {
+  will-change: transform, opacity;
+}
+.infinite-spiral__image {
+  display: block;
+  object-position: center;
+  user-select: none;
 }
 .ritual__intro p {
-  max-width: 285px;
-  margin: 0 0 6px;
+  max-width: 340px;
+  margin: 28px 0 0;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.65;
+}
+@media (max-width: 700px) {
+  .ritual__story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ritual__spiral {
+    height: 380px;
+  }
 }
 .steps {
   display: grid;
@@ -765,6 +871,9 @@ input {
   }
 }
 @media (max-width: 900px) {
+  .hero__background::after {
+    background: linear-gradient(180deg, #11130fe8, #11130fb0 32%, #11130f30 56%, var(--bg));
+  }
   .nav__inner {
     height: 82px;
   }
@@ -1055,6 +1164,9 @@ input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .micro-slats {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }

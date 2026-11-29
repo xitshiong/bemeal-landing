@@ -1,10 +1,44 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { motion } from "motion/react";
 import useReducedMotion from "./useReducedMotion.js";
 import Stack from "./components/Stack.jsx";
 import BlurText from "./components/BlurText.jsx";
+import OptionalVisual from "./components/OptionalVisual.jsx";
+import useVisibleReady from "./useVisibleReady.js";
 import "./hero.css";
+
+const MicroSlats = lazy(() => import("./components/MicroSlats.jsx"));
+const backgroundTarget = document.getElementById("hero-background");
+
+function HeroBackground({ paused, reducedMotion }) {
+  const ready = useVisibleReady(backgroundTarget, !reducedMotion);
+  if (!backgroundTarget) return null;
+  return createPortal(
+    <OptionalVisual>
+      {ready && !reducedMotion && (
+        <Suspense fallback={null}>
+          <MicroSlats
+            preset="tide"
+            color="#80633a"
+            glintColor="#e9b661"
+            backgroundColor="#11130f"
+            speed={0.22}
+            glint={0.5}
+            slatWidth={5}
+            slatHeight={19}
+            gap={5}
+            interactive={false}
+            intro={false}
+            paused={paused}
+          />
+        </Suspense>
+      )}
+    </OptionalVisual>,
+    backgroundTarget,
+  );
+}
 
 const MEALS = [
   {
@@ -111,6 +145,7 @@ function MealStory() {
       role="group"
       aria-label="Interactive BeMeal app preview"
     >
+      <HeroBackground paused={paused} reducedMotion={reducedMotion} />
       <motion.figure
         className="day-moment day-moment--morning"
         aria-hidden="true"
@@ -262,8 +297,8 @@ function MealStory() {
                 reducedMotion
                   ? "Animation disabled by reduced motion preference"
                   : paused
-                    ? "Play meal animation"
-                    : "Pause meal animation"
+                  ? "Play preview animation"
+                  : "Pause preview animation"
               }
               aria-pressed={paused}
               disabled={!!reducedMotion}

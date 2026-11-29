@@ -70,6 +70,7 @@
     </header>
     <main id="top" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
+        <div id="hero-background" class="hero__background" aria-hidden="true"></div>
         <div class="shell hero__inner">
           <div class="hero__copy">
             <h1 class="hero__headline" id="hero-title">
@@ -163,6 +164,7 @@
 
       <section class="ritual" id="ritual" aria-labelledby="ritual-title">
         <div class="shell">
+          <div class="ritual__story">
           <div class="ritual__intro">
             <h2 class="section-title" id="ritual-title">
               Small moments.<br /><span>Closer friends.</span>
@@ -171,6 +173,14 @@
               Not another place to build a following. Just a small ritual with
               the people you actually know.
             </p>
+          </div>
+          <div id="meal-spiral" class="ritual__spiral">
+            <div class="spiral-fallback" aria-hidden="true">
+              <img src="assets/feed-09.jpg" alt="" width="160" height="210" loading="lazy" />
+              <img src="assets/feed-06.jpg" alt="" width="160" height="210" loading="lazy" />
+              <img src="assets/feed-08.jpg" alt="" width="160" height="210" loading="lazy" />
+            </div>
+          </div>
           </div>
           <ol class="steps">
             <li class="step">
@@ -509,5 +519,6 @@
     <script src="script.js"></script>
     <script src="motion.js"></script>
     <script type="module" src="hero.js"></script>
+    <script type="module" src="spiral.js"></script>
   </body>
 </html>
