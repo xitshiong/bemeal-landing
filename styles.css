@@ -192,7 +192,7 @@ input:focus-visible {
 }
 .hero__meal {
   position: absolute;
-  inset: 0;
+  inset: -22% 0 22%;
   display: grid;
   place-items: center;
   transform: translate3d(var(--plate-x, 0px), var(--plate-y, 0px), 0);
