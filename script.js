@@ -2,15 +2,18 @@
    BeMeal — waitlist + motion
    ============================================================ */
 (function () {
-  'use strict';
+  "use strict";
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   const STORAGE = {
-    count: 'bemeal_list_count',
-    member: 'bemeal_member',
-    refCode: 'bemeal_ref_code',
+    count: "bemeal_list_count",
+    member: "bemeal_member",
+    refCode: "bemeal_ref_code",
   };
-  const BASE_COUNT = 247;
+  const BASE_COUNT = 0;
+  let activeWaitlist = null;
 
   /* ---------- waitlist state ---------- */
   function getListCount() {
@@ -34,8 +37,8 @@
 
   function referralUrl() {
     const url = new URL(window.location.href);
-    url.searchParams.set('ref', getRefCode());
-    url.hash = '';
+    url.searchParams.set("ref", getRefCode());
+    url.hash = "";
     return url.toString();
   }
 
@@ -49,20 +52,21 @@
     const key = cfg.publishableKey || cfg.anonKey;
     if (!key) return null;
     if (
-      cfg.url.includes('YOUR_PROJECT')
-      || cfg.url.includes('PASTE_PROJECT_URL')
-      || key.includes('YOUR_SUPABASE')
-    ) return null;
+      cfg.url.includes("YOUR_PROJECT") ||
+      cfg.url.includes("PASTE_PROJECT_URL") ||
+      key.includes("YOUR_SUPABASE")
+    )
+      return null;
     return { url: cfg.url, key };
   }
 
   function supabaseHeaders(key) {
     const headers = {
       apikey: key,
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     };
     // New sb_publishable_* keys must only go in apikey, not Authorization Bearer
-    if (!key.startsWith('sb_publishable_') && !key.startsWith('sb_secret_')) {
+    if (!key.startsWith("sb_publishable_") && !key.startsWith("sb_secret_")) {
       headers.Authorization = `Bearer ${key}`;
     }
     return headers;
@@ -73,17 +77,21 @@
     if (!cfg) return null;
 
     const params = new URLSearchParams(window.location.search);
-    const referredBy = params.get('ref');
+    const referredBy = params.get("ref");
 
-    const res = await fetch(`${cfg.url.replace(/\/$/, '')}/rest/v1/rpc/join_waitlist`, {
-      method: 'POST',
-      headers: supabaseHeaders(cfg.key),
-      body: JSON.stringify({
-        p_email: email,
-        p_ref_code: getRefCode(),
-        p_referred_by: referredBy && referredBy !== getRefCode() ? referredBy : null,
-      }),
-    });
+    const res = await fetch(
+      `${cfg.url.replace(/\/$/, "")}/rest/v1/rpc/join_waitlist`,
+      {
+        method: "POST",
+        headers: supabaseHeaders(cfg.key),
+        body: JSON.stringify({
+          p_email: email,
+          p_ref_code: getRefCode(),
+          p_referred_by:
+            referredBy && referredBy !== getRefCode() ? referredBy : null,
+        }),
+      },
+    );
 
     if (!res.ok) {
       throw new Error(`waitlist_${res.status}`);
@@ -91,41 +99,49 @@
 
     const data = await res.json();
     if (!data || !data.ok) {
-      throw new Error(data && data.error ? data.error : 'waitlist_failed');
+      throw new Error(data && data.error ? data.error : "waitlist_failed");
     }
 
     return data;
   }
 
   function setSubmitPending(form, pending) {
-    const btn = form.querySelector('.signup__btn');
+    const btn = form.querySelector(".signup__btn");
     if (!btn) return;
+    if (!btn.dataset.idleText) btn.dataset.idleText = btn.textContent;
     btn.disabled = pending;
-    btn.textContent = pending ? 'Joining…' : 'Join the waitlist';
+    btn.textContent = pending ? "Joining…" : btn.dataset.idleText;
   }
 
   function showSubmitError(input, message) {
-    input.classList.add('is-error');
-    input.setAttribute('aria-invalid', 'true');
-    let note = input.closest('.signup') && input.closest('.signup').querySelector('.signup__error');
+    input.classList.add("is-error");
+    input.setAttribute("aria-invalid", "true");
+    let note =
+      input.closest(".signup") &&
+      input.closest(".signup").querySelector(".signup__error");
     if (!note) {
-      note = document.createElement('p');
-      note.className = 'signup__error mono';
-      note.setAttribute('role', 'alert');
-      input.closest('.signup').appendChild(note);
+      note = document.createElement("p");
+      note.className = "signup__error mono";
+      note.setAttribute("role", "alert");
+      note.id = input.id + "-error";
+      input.closest(".signup").appendChild(note);
     }
+    input.setAttribute("aria-describedby", note.id);
     note.textContent = message;
   }
 
   function clearSubmitError(input) {
-    input.classList.remove('is-error');
-    input.removeAttribute('aria-invalid');
-    const note = input.closest('.signup') && input.closest('.signup').querySelector('.signup__error');
+    input.classList.remove("is-error");
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    const note =
+      input.closest(".signup") &&
+      input.closest(".signup").querySelector(".signup__error");
     if (note) note.remove();
   }
 
   function updateAllCounters(n) {
-    document.querySelectorAll('[data-count]').forEach((el) => {
+    document.querySelectorAll("[data-count]").forEach((el) => {
       el.textContent = String(n);
     });
   }
@@ -134,24 +150,26 @@
     getRefCode();
     const link = referralUrl();
 
-    document.querySelectorAll('[data-waitlist]').forEach((zone) => {
-      zone.classList.add('is-joined');
-      zone.querySelectorAll('.signup-success').forEach((el) => { el.hidden = false; });
+    document.querySelectorAll("[data-waitlist]").forEach((zone) => {
+      zone.classList.add("is-joined");
+      zone.querySelectorAll(".signup-success").forEach((el) => {
+        el.hidden = false;
+      });
 
-      const numEl = zone.querySelector('[data-queue-num]');
-      const linkEl = zone.querySelector('[data-referral-link]');
-      const shareBtn = zone.querySelector('[data-share-referral]');
+      const numEl = zone.querySelector("[data-queue-num]");
+      const linkEl = zone.querySelector("[data-referral-link]");
+      const shareBtn = zone.querySelector("[data-share-referral]");
 
       if (numEl) numEl.textContent = `#${member.queue}`;
       if (linkEl) linkEl.value = link;
       if (shareBtn) shareBtn.hidden = !navigator.share;
     });
 
-    const modal = document.querySelector('[data-waitlist-modal]');
+    const modal = document.querySelector("[data-waitlist-modal]");
     if (modal) {
-      const modalNum = modal.querySelector('[data-modal-queue-num]');
-      const modalLink = modal.querySelector('[data-referral-link]');
-      const modalShare = modal.querySelector('[data-share-referral]');
+      const modalNum = modal.querySelector("[data-modal-queue-num]");
+      const modalLink = modal.querySelector("[data-referral-link]");
+      const modalShare = modal.querySelector("[data-share-referral]");
       if (modalNum) modalNum.textContent = `#${member.queue}`;
       if (modalLink) modalLink.value = link;
       if (modalShare) modalShare.hidden = !navigator.share;
@@ -159,43 +177,37 @@
   }
 
   function openWaitlistModal() {
-    const modal = document.querySelector('[data-waitlist-modal]');
+    const modal = document.querySelector("[data-waitlist-modal]");
     if (!modal) return;
 
     modal.hidden = false;
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-modal-open');
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-modal-open");
+    document.querySelectorAll("header, main, footer").forEach((el) => {
+      el.inert = true;
+    });
 
     requestAnimationFrame(() => {
-      modal.classList.add('is-open');
-      const closeBtn = modal.querySelector('.waitlist-modal__close');
+      modal.classList.add("is-open");
+      const closeBtn = modal.querySelector(".waitlist-modal__close");
       if (closeBtn) closeBtn.focus();
     });
   }
 
   function closeWaitlistModal() {
-    const modal = document.querySelector('[data-waitlist-modal]');
+    const modal = document.querySelector("[data-waitlist-modal]");
     if (!modal || modal.hidden) return;
 
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('is-modal-open');
-
-    const finish = () => {
-      modal.hidden = true;
-      modal.removeEventListener('transitionend', onPanelEnd);
-    };
-    const onPanelEnd = (e) => {
-      if (e.target === modal.querySelector('.waitlist-modal__panel')) finish();
-    };
-
-    if (prefersReduced) {
-      finish();
-      return;
-    }
-
-    modal.addEventListener('transitionend', onPanelEnd);
-    setTimeout(finish, 500);
+    modal.classList.remove("is-open");
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-modal-open");
+    document.querySelectorAll("header, main, footer").forEach((el) => {
+      el.inert = false;
+    });
+    const returnTo =
+      activeWaitlist && activeWaitlist.querySelector("[data-copy-referral]");
+    if (returnTo) returnTo.focus({ preventScroll: true });
   }
 
   function joinWaitlist(email, queue, options) {
@@ -210,13 +222,17 @@
       return;
     }
 
-    const hero = document.querySelector('.hero .waitlist');
+    const hero = document.querySelector(".hero .waitlist");
     if (hero) {
-      hero.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+      hero.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "nearest",
+      });
     }
   }
 
   async function handleWaitlistSignup(email, form, input) {
+    activeWaitlist = form.closest("[data-waitlist]");
     setSubmitPending(form, true);
     clearSubmitError(input);
 
@@ -233,7 +249,7 @@
       setListCount(queue);
       joinWaitlist(email, queue, { showModal: true });
     } catch (_) {
-      showSubmitError(input, 'Something went wrong. Try again in a moment.');
+      showSubmitError(input, "Something went wrong. Try again in a moment.");
     } finally {
       setSubmitPending(form, false);
     }
@@ -244,35 +260,25 @@
   if (saved) {
     try {
       renderJoinedState(JSON.parse(saved));
-    } catch (_) { /* ignore corrupt storage */ }
+    } catch (_) {
+      /* ignore corrupt storage */
+    }
   }
 
   updateAllCounters(getListCount());
 
-  /* live counter tick */
-  if (!prefersReduced) {
-    const tick = () => {
-      const delay = 45000 + Math.random() * 75000;
-      setTimeout(() => {
-        const n = getListCount();
-        if (n < 999) setListCount(n + 1);
-        tick();
-      }, delay);
-    };
-    tick();
-  }
-
   /* ---------- forms ---------- */
-  document.querySelectorAll('.signup').forEach((form) => {
-    const input = form.querySelector('.signup__input');
+  document.querySelectorAll(".signup").forEach((form, index) => {
+    const input = form.querySelector(".signup__input");
+    input.id = "waitlist-email-" + index;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (localStorage.getItem(STORAGE.member)) return;
 
-      const email = (input.value || '').trim();
+      const email = (input.value || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showSubmitError(input, 'Enter a valid email address.');
+        showSubmitError(input, "Enter a valid email address.");
         input.focus();
         return;
       }
@@ -281,27 +287,41 @@
       handleWaitlistSignup(email, form, input);
     });
 
-    input.addEventListener('input', () => clearSubmitError(input));
+    input.addEventListener("input", () => clearSubmitError(input));
   });
 
   /* copy + share referral */
   function getReferralInput(btn) {
-    const modal = btn.closest('[data-waitlist-modal]');
-    if (modal) return modal.querySelector('[data-referral-link]');
-    const zone = btn.closest('.waitlist');
-    return zone && zone.querySelector('[data-referral-link]');
+    const modal = btn.closest("[data-waitlist-modal]");
+    if (modal) return modal.querySelector("[data-referral-link]");
+    const zone = btn.closest(".waitlist");
+    return zone && zone.querySelector("[data-referral-link]");
   }
 
-  document.querySelectorAll('[data-waitlist-modal-close]').forEach((el) => {
-    el.addEventListener('click', closeWaitlistModal);
+  document.querySelectorAll("[data-waitlist-modal-close]").forEach((el) => {
+    el.addEventListener("click", closeWaitlistModal);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeWaitlistModal();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeWaitlistModal();
+    const modal = document.querySelector("[data-waitlist-modal]");
+    if (e.key !== "Tab" || !modal || modal.hidden) return;
+    const focusable = [...modal.querySelectorAll("button, input")].filter(
+      (el) => !el.hidden && !el.disabled,
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
-  document.querySelectorAll('[data-copy-referral]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
+  document.querySelectorAll("[data-copy-referral]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
       const input = getReferralInput(btn);
       if (!input || !input.value) return;
 
@@ -309,142 +329,74 @@
         await navigator.clipboard.writeText(input.value);
       } catch (_) {
         input.select();
-        document.execCommand('copy');
+        document.execCommand("copy");
       }
 
-      btn.textContent = 'Copied';
-      btn.classList.add('is-copied');
+      btn.textContent = "Copied";
+      btn.classList.add("is-copied");
       setTimeout(() => {
-        btn.textContent = 'Copy link';
-        btn.classList.remove('is-copied');
+        btn.textContent = "Copy link";
+        btn.classList.remove("is-copied");
       }, 2000);
     });
   });
 
-  document.querySelectorAll('[data-share-referral]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
+  document.querySelectorAll("[data-share-referral]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
       const input = getReferralInput(btn);
       const savedMember = localStorage.getItem(STORAGE.member);
       if (!input || !savedMember || !navigator.share) return;
 
       let queue = getListCount();
-      try { queue = JSON.parse(savedMember).queue; } catch (_) { /* use fallback */ }
+      try {
+        queue = JSON.parse(savedMember).queue;
+      } catch (_) {
+        /* use fallback */
+      }
 
       try {
         await navigator.share({
-          title: 'BeMeal waitlist',
+          title: "BeMeal waitlist",
           text: shareMessage(queue),
           url: input.value,
         });
-      } catch (_) { /* user cancelled */ }
+      } catch (_) {
+        /* user cancelled */
+      }
     });
   });
 
-  /* track inbound referrals (demo) */
-  const params = new URLSearchParams(window.location.search);
-  const ref = params.get('ref');
-  if (ref && ref !== getRefCode()) {
-    const key = `bemeal_ref_hit_${ref}`;
-    if (!sessionStorage.getItem(key)) {
-      sessionStorage.setItem(key, '1');
-      const n = getListCount();
-      setListCount(n + 1);
-    }
-  }
-
-  /* ---------- motion ---------- */
-  const reveal = document.querySelector('[data-reveal]');
-  if (reveal) {
-    reveal.querySelectorAll('.word').forEach((w, i) => {
-      w.style.setProperty('--d', `${i * 38}ms`);
-    });
-    requestAnimationFrame(() => reveal.classList.add('is-in'));
-  }
-
-  const float = document.querySelector('[data-float]');
-  if (float) {
-    const imgs = float.querySelectorAll('img');
-    const go = () => requestAnimationFrame(() => float.classList.add('is-in'));
-    const pending = [...imgs].filter((img) => !img.complete);
-    if (pending.length === 0) {
-      go();
-    } else {
-      let left = pending.length;
-      pending.forEach((img) => {
-        img.addEventListener('load', () => { if (--left === 0) go(); }, { once: true });
-        img.addEventListener('error', () => { if (--left === 0) go(); }, { once: true });
+  /* ---------- meal selection ---------- */
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  const meals = [...document.querySelectorAll("[data-meal]")];
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+      filters.forEach((filter) =>
+        filter.setAttribute("aria-pressed", String(filter === button)),
+      );
+      meals.forEach((meal) => {
+        meal.hidden = category !== "all" && meal.dataset.meal !== category;
       });
-    }
-  }
-
-  const steps = [...document.querySelectorAll('[data-step]')];
-
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    steps.forEach((el) => el.classList.add('is-in'));
-  } else {
-    const stepRoot = document.querySelector('.steps');
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        obs.unobserve(el);
-
-        if (el.hasAttribute('data-step') && stepRoot) {
-          const idx = [...stepRoot.querySelectorAll('[data-step]')].indexOf(el);
-          el.style.setProperty('--step-delay', `${idx * 120}ms`);
-        }
-        el.classList.add('is-in');
-      });
-    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
-
-    steps.forEach((el) => io.observe(el));
-  }
-
-  const track = document.querySelector('.feed__track');
-  if (track && !prefersReduced) {
-    [...track.children].forEach((node) => {
-      const clone = node.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      track.appendChild(clone);
+      const count = meals.filter((meal) => !meal.hidden).length;
+      document.querySelector("[data-feed-status]").textContent =
+        "Showing " +
+        count +
+        " " +
+        (category === "all" ? "meals" : category + " meals") +
+        ".";
     });
-  }
+  });
 
-  const nav = document.querySelector('.nav');
-  if (nav) {
-    const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 6);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* count-up on first view */
-  const counterWrap = document.querySelector('[data-count-wrap]');
-  if (counterWrap && !saved && !prefersReduced) {
-    const target = getListCount();
-    const countEl = counterWrap.querySelector('[data-count]');
-    let started = false;
-
-    const run = () => {
-      if (started || !countEl) return;
-      started = true;
-      const from = Math.max(BASE_COUNT - 40, target - 40);
-      const start = performance.now();
-      const dur = 1000;
-
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        countEl.textContent = String(Math.round(from + (target - from) * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((e) => {
-        if (e[0].isIntersecting) run();
-      }, { threshold: 0.5 }).observe(counterWrap);
-    } else {
-      run();
-    }
+  /* Keep local previews honest; production still uses the existing Supabase RPC. */
+  if (!getSupabaseConfig()) {
+    document.querySelectorAll("[data-waitlist] .dock__note").forEach((note) => {
+      note.textContent =
+        "Preview mode — signups are saved in this browser only.";
+    });
+    const fine = document.querySelector(".waitlist-modal__fine");
+    if (fine)
+      fine.textContent =
+        "Preview only. Your email was saved in this browser, not to the live waitlist.";
   }
 })();
